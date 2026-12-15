@@ -10,12 +10,12 @@ func frames(count: int) -> void:
 		await physics_frame
 
 
-func tap(action: StringName) -> void:
+func tap(action: StringName, held_frames: int = 2) -> void:
 	var event: InputEventAction = InputEventAction.new()
 	event.action = action
 	event.pressed = true
 	Input.parse_input_event(event)
-	await frames(2)
+	await frames(held_frames)
 	event = event.duplicate()
 	event.pressed = false
 	Input.parse_input_event(event)
@@ -55,6 +55,22 @@ func run() -> void:
 				assert(ground.get_used_cells_by_id(5).size() < blocks.size())
 			await tap(&"change_character")
 		if level == "first_level":
+			var hero: CharacterBody2D = current_scene.get_node("Hero")
+			var villain: CharacterBody2D = current_scene.get_node("Villain")
+			hero.global_position.x = villain.global_position.x
+			await frames(5)
+			var floor_y: float = hero.global_position.y
+			await tap(&"jump", 30)
+			await frames(25)
+			assert(hero.is_on_floor() and hero.get_last_slide_collision().get_collider() == villain.get_node("OneWayStatic"))
+			var platform_y: float = hero.global_position.y
+			await tap(&"jump")
+			assert(hero.global_position.y < platform_y)
+			await frames(55)
+			assert(absf(hero.global_position.y - platform_y) < 1.0)
+			await tap(&"ui_down")
+			await frames(45)
+			assert(absf(hero.global_position.y - floor_y) < 1.0)
 			var previous: int = current_scene.get_instance_id()
 			await tap(&"reset")
 			await frames(960)

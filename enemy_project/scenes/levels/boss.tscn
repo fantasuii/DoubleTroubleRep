@@ -1896,7 +1896,6 @@ tile_set = SubResource("392")
 
 [node name="Hero" parent="." unique_id=898919696 instance=ExtResource("1")]
 position = Vector2(244, 151)
-jump_size = 37.0
 
 [node name="Villain" parent="." unique_id=1096344811 instance=ExtResource("7")]
 position = Vector2(195, 155)

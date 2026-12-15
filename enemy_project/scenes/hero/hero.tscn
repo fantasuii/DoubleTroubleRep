@@ -291,10 +291,10 @@ graph_offset = Vector2(61.4231, -70.67)
 
 [node name="Hero" type="CharacterBody2D" unique_id=1043867607 groups=["Hero"]]
 z_index = 1
-collision_mask = 4
+collision_mask = 12
 script = ExtResource("1")
 ground_max_velocity = 95.0
-jump_size = 34.0
+jump_size = 48.0
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=880993303]
 position = Vector2(4, -14)
@@ -368,13 +368,13 @@ volume_db = -20.0
 [node name="OneWayRays" type="Node2D" parent="." unique_id=1874366674]
 
 [node name="RayCast2D" type="RayCast2D" parent="OneWayRays" unique_id=1430094674]
-position = Vector2(4, 0)
-target_position = Vector2(0, 1)
+position = Vector2(4, -2)
+target_position = Vector2(0, 3)
 collision_mask = 8
 
 [node name="RayCast2D2" type="RayCast2D" parent="OneWayRays" unique_id=249932517]
-position = Vector2(-4, 0)
-target_position = Vector2(0, 1)
+position = Vector2(-4, -2)
+target_position = Vector2(0, 3)
 collision_mask = 8
 
 [node name="DamageRays" type="Node2D" parent="." unique_id=1271690510]
