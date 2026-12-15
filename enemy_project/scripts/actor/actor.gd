@@ -31,12 +31,8 @@ var flip_time = 0.1
 @export var stuned_time := 3.0 # (float, 0.0, 5.0)
 var default_stuned = stuned_time
 
-var active: bool = false:
-	set(value):
-		active = value
-		$ShakeCamera.enabled = value
-		if value:
-			$ShakeCamera.make_current()
+var active: bool = false
+@export var jump_action: StringName = &"jump"
 
 @onready var _default_gravity = 2 * jump_size / (pow(fall_time, 2)/2)
 @onready var _gravity_multiplier = jump_size/min_jump_size
@@ -110,7 +106,7 @@ func stand_state(delta):
 	if _direction != 0:
 		_actual_state = STATE_MOVE
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed(jump_action) and is_on_floor():
 		jump()
 	
 	if not is_on_floor():
@@ -129,7 +125,7 @@ func move_state(delta):
 	else:
 		flip_time = 0.1
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed(jump_action) and is_on_floor():
 		jump()
 	
 	if not is_on_floor():
@@ -144,16 +140,16 @@ func air_state(delta):
 	if _direction == 0.0:
 		_velocity.x = max(abs(_velocity.x) - _air_fric, 0.0) * sign(_velocity.x)
 	
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed(jump_action):
 		_jump_pressed = true
 	
-	if Input.is_action_just_pressed("jump") and coyote_time > 0 and not _was_jumped:
+	if Input.is_action_just_pressed(jump_action) and coyote_time > 0 and not _was_jumped:
 		_g_multiplier = 1
 		buffering_time = _default_buffering_time
 		_jump_pressed = false
 		jump()
 		
-	if (not Input.is_action_pressed("jump") and _was_jumped) or _velocity.y > 0:
+	if (not Input.is_action_pressed(jump_action) and _was_jumped) or _velocity.y > 0:
 		_g_multiplier = _gravity_multiplier
 	
 	coyote_time -= delta
@@ -214,8 +210,6 @@ func climbing_state(_delta):
 
 
 func _get_direction() -> float:
-	if active:
-		return sign(Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"))
 	return 0.0
 
 

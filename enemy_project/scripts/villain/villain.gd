@@ -30,7 +30,7 @@ func manage_animations():
 			animation_playback.travel('jump')
 			
 			
-	if Input.is_action_pressed("action") && active == true && is_on_floor():
+	if Input.is_action_pressed("villain_smash") and active and _actual_state != STATE_STUNED && is_on_floor():
 		_down_atack = true
 		_direction = 0.0
 		animation_playback.travel("down_attack")
@@ -47,7 +47,7 @@ func start_animation():
 
 func _get_direction() -> float:
 	if (not animation_playback.get_current_node() in forbidden_animations) and active:
-		return sign(Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"))
+		return Input.get_axis(&"villain_left", &"villain_right")
 	return 0.0
 
 

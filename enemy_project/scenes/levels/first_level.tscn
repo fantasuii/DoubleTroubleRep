@@ -18,11 +18,9 @@
 [ext_resource type="PackedScene" path="res://scenes/hazards/ladder.tscn" id="17"]
 [ext_resource type="PackedScene" path="res://scenes/levels/second_level.tscn" id="18"]
 [ext_resource type="PackedScene" path="res://scenes/gameplaystate/end_zone.tscn" id="19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tutoriais/tutorial1.png" id="20"]
 [ext_resource type="AudioStream" path="res://assets/music/journey_to_the_east_rocks.ogg" id="21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tutoriais/tutorial3.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tutoriais/tutorial5.png" id="22"]
 [ext_resource type="PackedScene" path="res://scenes/camera/cameraanimation.tscn" id="23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tutoriais/tutorial7.png" id="24"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutoriais/tutorial4.png" id="25"]
 [ext_resource type="Script" path="res://scripts/gameplaystate/fade_animation.gd" id="26"]
 
@@ -2244,23 +2242,32 @@ position = Vector2(1063.2, 152.216)
 position = Vector2(0.800293, -0.216431)
 shape = SubResource("336")
 
-[node name="Tutorials" type="Node" parent="." unique_id=760774459]
+[node name="Tutorials" type="Node2D" parent="." unique_id=760774459]
+z_index = -1
 
-[node name="1" type="Sprite2D" parent="Tutorials" unique_id=973504588]
-position = Vector2(457, 217)
-texture = ExtResource("20")
-
-[node name="Tutorial3" type="Sprite2D" parent="Tutorials" unique_id=1589754733]
-position = Vector2(-88, 194)
-texture = ExtResource("22")
-
-[node name="Tutorial4" type="Sprite2D" parent="Tutorials" unique_id=742536559]
-position = Vector2(-356, 217)
+[node name="HeroKeys" type="Sprite2D" parent="Tutorials" unique_id=742536559]
+position = Vector2(-370, 164)
 texture = ExtResource("25")
+region_enabled = true
+region_rect = Rect2(55, 15, 37, 22)
 
-[node name="Tutorial7" type="Sprite2D" parent="Tutorials" unique_id=575235168]
-position = Vector2(-219, 200)
-texture = ExtResource("24")
+[node name="Hero" type="Sprite2D" parent="Tutorials/HeroKeys" unique_id=575235168]
+position = Vector2(0, -22)
+texture = ExtResource("25")
+region_enabled = true
+region_rect = Rect2(38, 0, 18, 21)
+
+[node name="VillainKeys" type="Sprite2D" parent="Tutorials" unique_id=1589754733]
+position = Vector2(-253, 155)
+texture = ExtResource("25")
+region_enabled = true
+region_rect = Rect2(0, 15, 37, 22)
+
+[node name="Villain" type="Sprite2D" parent="Tutorials/VillainKeys"]
+position = Vector2(0, -34)
+texture = ExtResource("22")
+region_enabled = true
+region_rect = Rect2(0, 0, 59, 43)
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1102492521]
 z_index = -10

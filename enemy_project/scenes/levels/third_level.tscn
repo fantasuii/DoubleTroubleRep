@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/hazards/button/button__.png" id="19"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilemaps/breakablepng.png" id="20"]
 [ext_resource type="PackedScene" path="res://scenes/camera/cameraanimation.tscn" id="21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tutoriais/tutorial4.png" id="keys"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tutoriais/tutorial5.png" id="22"]
 [ext_resource type="PackedScene" path="res://scenes/hazards/ladder.tscn" id="23"]
 [ext_resource type="Script" path="res://scripts/gameplaystate/fade_animation.gd" id="24"]
@@ -4141,6 +4142,14 @@ position = Vector2(1100, 142)
 [node name="Tutorial5" type="Sprite2D" parent="." unique_id=1535273156]
 position = Vector2(-674, 209)
 texture = ExtResource("22")
+region_enabled = true
+region_rect = Rect2(0, 0, 59, 43)
+
+[node name="DownKey" type="Sprite2D" parent="Tutorial5"]
+position = Vector2(0, 29)
+texture = ExtResource("keys")
+region_enabled = true
+region_rect = Rect2(12, 25, 13, 12)
 
 [node name="FadeAnimation" type="CanvasLayer" parent="." unique_id=321134397]
 process_mode = 3

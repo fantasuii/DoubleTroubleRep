@@ -68,15 +68,17 @@ func torch_action(body) -> void:
 
 func _get_direction() -> float:
 	if (not animation_playback.get_current_node() in forbidden_animations) and active:
-		return sign(Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"))
+		return Input.get_axis(&"hero_left", &"hero_right")
 	return 0.0
 
 
-func _input(event):
-	if event.is_action_pressed("ui_up") and _inside_ladder and is_instance_valid(_ladder) and _actual_state != STATE_CLIMBING and active:
+func _input(event: InputEvent) -> void:
+	if not active or _actual_state == STATE_STUNED:
+		return
+	if event.is_action_pressed("jump") and _inside_ladder and is_instance_valid(_ladder) and _actual_state != STATE_CLIMBING:
 		enter_in_ladder()
 	
-	if event.is_action_pressed("ui_down") and one_way_colliding():
+	if event.is_action_pressed("hero_down") and one_way_colliding():
 		self.global_position.y += 1
 
 		if one_way_colliding() is Ladder:
@@ -112,5 +114,5 @@ func climbing_state(_delta) -> void:
 
 func up_down() -> float:
 	if active:
-		return sign(Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up"))
+		return sign(Input.get_action_strength("hero_down") - Input.get_action_strength("jump"))
 	return 0.0
