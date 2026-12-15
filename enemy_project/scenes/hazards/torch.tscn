@@ -98,9 +98,8 @@ texture = ExtResource("2")
 texture_scale = 0.7
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1259014895]
-position = Vector2(-1, -4)
-scale = Vector2(0.0888889, 0.266667)
-rect = Rect2(-10, -10, 45, 45)
+position = Vector2(0, -3)
+rect = Rect2(-70, -70, 140, 140)
 
 [node name="Detector" type="Area2D" parent="." unique_id=206498567]
 collision_layer = 4

@@ -7,6 +7,7 @@ signal show_map_ended()
 
 @export var first_target: Node2D
 var target_camera: Camera2D
+var tween: Tween
 
 
 func _ready() -> void:
@@ -16,6 +17,7 @@ func _ready() -> void:
 		push_error("The camera intro requires an actor with a ShakeCamera.")
 		breakpoint
 		return
+	GameEvents.preview_skip_requested.connect(_skip_preview)
 	target_camera = first_target.get_node("ShakeCamera")
 	$Camera2D.global_position = first_target.global_position
 	get_tree().paused = true
@@ -31,13 +33,21 @@ func start_animation(target_position: Vector2) -> void:
 	$Camera2D.make_current()
 	
 	$Camera2D.global_position = target_position
-	var tween: Tween = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN_OUT)
+	tween = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN_OUT)
 	for child in get_children():
 		if child is Marker2D:
 			tween.tween_property($Camera2D, "global_position", child.global_position, duration_per_position)
 	tween.tween_property($Camera2D, "global_position", target_position, return_duration)
-	await tween.finished
+	tween.finished.connect(_finish_preview)
 
+
+func _skip_preview() -> void:
+	if tween and tween.is_running():
+		tween.kill()
+		_finish_preview()
+
+
+func _finish_preview() -> void:
 	target_camera.enabled = true
 	target_camera.make_current()
 	$Camera2D.enabled = false

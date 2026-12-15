@@ -73,7 +73,15 @@ func run() -> void:
 			assert(absf(hero.global_position.y - floor_y) < 1.0)
 			var previous: int = current_scene.get_instance_id()
 			await tap(&"reset")
-			await frames(960)
+			await frames(90)
+			assert(paused)
+			await tap(&"action", 20)
+			assert(paused)
+			await tap(&"action", 50)
+			assert(not paused)
+			assert(current_scene.get_node("Hero/ShakeCamera").is_current())
+			await frames(45)
+			assert(current_scene.get_node("FrontLayer/BlackBars/Bottom").position.y >= 216.0)
 			assert(current_scene.get_instance_id() != previous)
 		if level == "final_boss":
 			for hand: Node in current_scene.find_children("BossHand*"):
