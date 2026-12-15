@@ -1,8 +1,8 @@
 extends Area2D
 
-export(String, 'left', 'right', 'up', 'down') var direction = 'up'
-export(float) var villain_strength := 35.0
-export(float) var hero_strength := 20.0
+@export var direction = 'up' # (String, 'left', 'right', 'up', 'down')
+@export var villain_strength := 35.0
+@export var hero_strength := 20.0
 
 var _dict_direc := {
 	'left' : Vector2.LEFT,
@@ -15,15 +15,15 @@ var _bodies := []
 
 
 func _ready():
-	self.connect("body_entered", self, "on_body_entered")
-	self.connect("body_exited", self, "on_body_exited")
+	self.connect("body_entered", Callable(self, "on_body_entered"))
+	self.connect("body_exited", Callable(self, "on_body_exited"))
 	$WindPart.emitting = true
 	$WindPart.rotation = _dict_direc[direction].angle()
 	$AudioStreamPlayer2D.play()
 
 
 func _physics_process(_delta):
-	if not _bodies.empty():
+	if not _bodies.is_empty():
 		for body in _bodies:
 			if body is Villain:
 				body._velocity += _dict_direc[direction] * villain_strength
@@ -47,4 +47,3 @@ func on_body_exited(body):
 		elif direction == 'up' or direction == 'down':
 			body.gravity = body._default_gravity
 		_bodies.erase(body)
-

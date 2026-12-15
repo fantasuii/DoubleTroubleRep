@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/small_loss.ogg-f29357bfc7d66d00dae6fc34b0ab3cf9.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bvub41gmu5xkf"
+path="res://.godot/imported/small_loss.ogg-f29357bfc7d66d00dae6fc34b0ab3cf9.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/small_loss.ogg"
-dest_files=[ "res://.import/small_loss.ogg-f29357bfc7d66d00dae6fc34b0ab3cf9.oggstr" ]
+dest_files=["res://.godot/imported/small_loss.ogg-f29357bfc7d66d00dae6fc34b0ab3cf9.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

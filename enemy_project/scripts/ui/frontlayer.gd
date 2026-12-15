@@ -1,11 +1,11 @@
 extends CanvasLayer
 
-onready var bars_animation_player = $BlackBars/AnimationPlayer
+@onready var bars_animation_player = $BlackBars/AnimationPlayer
 
 
 func _ready():
 	$BlackBars.visible = true
-	GameEvents.connect("call_bars", self, "on_bars_called")
+	GameEvents.connect("call_bars", Callable(self, "on_bars_called"))
 	
 	
 func on_bars_called(type:int):

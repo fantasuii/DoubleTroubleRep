@@ -1,10 +1,10 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 class_name BossHand
 
 enum {STATE_ATACK, STATE_VULNERABLE}
 
-export (bool) var is_flipped = false
+@export var is_flipped: bool = false
 var actual_state = STATE_ATACK
 var speed = 50
 var _velocity = Vector2.ZERO
@@ -14,16 +14,16 @@ var wait_time = 0.5
 var chegou = true
 var _first_floor = true
 var life = 1
-onready var initial_pos = self.global_position
-onready var default_wait = wait_time
-export (int) var freq = 3
+@onready var initial_pos = self.global_position
+@onready var default_wait = wait_time
+@export var freq: int = 3
 var cos_time = 0.0
-export(float) var amplitude = 150
+@export var amplitude: float = 150
 var v_cos = Vector2.ZERO
 
 func _ready():
 	randomize()
-	$StunArea.connect("body_entered", self, "on_actor_entered")
+	$StunArea.connect("body_entered", Callable(self, "on_actor_entered"))
 	able_damage(false)
 	if is_flipped:
 		self.scale.x = -1
@@ -95,7 +95,10 @@ func _physics_process(delta):
 	
 	_velocity = speed * direction
 	
-	_velocity = move_and_slide(_velocity, Vector2.UP)
+	set_velocity(_velocity)
+	set_up_direction(Vector2.UP)
+	move_and_slide()
+	_velocity = velocity
 
 
 func direction_to_target(_target_position:Vector2):
@@ -123,7 +126,7 @@ func on_damage_taken(body):
 	life -= 1
 	wait_time = 0
 	GameEvents.emit_signal("call_shake", 0.65)
-	body._velocity = Vector2(rand_range(-1, 1), -1).normalized() * rand_range(300, 500)
+	body._velocity = Vector2(randf_range(-1, 1), -1).normalized() * randf_range(300, 500)
 	if life == 0:
 		get_parent().child_died(self)
 		queue_free()

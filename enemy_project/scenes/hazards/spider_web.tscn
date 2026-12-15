@@ -1,19 +1,16 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3]
 
-[sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 10, 59 )
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(20, 118)
 
-[node name="SpiderWeb" type="StaticBody2D" groups=["spiderweb"]]
+[node name="SpiderWeb" type="StaticBody2D" unique_id=1928249427 groups=["spiderweb"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource( 1 )
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1815560424]
+shape = SubResource("1")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-margin_left = -10.0
-margin_top = -59.0
-margin_right = 10.0
-margin_bottom = 60.0
-color = Color( 1, 0.72549, 0.72549, 0.67451 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1771585046]
+offset_left = -10.0
+offset_top = -59.0
+offset_right = 10.0
+offset_bottom = 60.0
+color = Color(1, 0.72549, 0.72549, 0.67451)

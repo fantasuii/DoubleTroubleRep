@@ -1,115 +1,112 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://assets/resources/shaders/vignetteshader.shader" type="Shader" id=1]
-[ext_resource path="res://scripts/ui/frontlayer.gd" type="Script" id=3]
+[ext_resource type="Shader" path="res://assets/resources/shaders/vignetteshader.gdshader" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/frontlayer.gd" id="3"]
 
-[sub_resource type="ShaderMaterial" id=2]
-shader = ExtResource( 1 )
-shader_param/color = Color( 0.0156863, 0, 0.0705882, 1 )
-shader_param/multiplier = 0.291
-shader_param/softness = 0.792
+[sub_resource type="ShaderMaterial" id="2"]
+shader = ExtResource("1")
+shader_parameter/color = Color(0.0156863, 0, 0.0705882, 1)
+shader_parameter/multiplier = 0.291
+shader_parameter/softness = 0.792
 
-[sub_resource type="Animation" id=96]
+[sub_resource type="Animation" id="96"]
 resource_name = "close_bars"
 tracks/0/type = "value"
-tracks/0/path = NodePath("Top:rect_position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
+tracks/0/path = NodePath("Top:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PoolRealArray( 0.2, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array(0.2, 1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [ Vector2( 0, -28 ), Vector2( 0, 0 ) ]
+"values": [Vector2(0, -28), Vector2(0, 0)]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("Bottom:rect_position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
+tracks/1/path = NodePath("Bottom:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PoolRealArray( 0.2, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array(0.2, 1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [ Vector2( 0, 216 ), Vector2( 0, 188 ) ]
+"values": [Vector2(0, 216), Vector2(0, 188)]
 }
 
-[sub_resource type="Animation" id=97]
+[sub_resource type="Animation" id="97"]
 resource_name = "open_bars"
 tracks/0/type = "value"
-tracks/0/path = NodePath("Top:rect_position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
+tracks/0/path = NodePath("Top:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.7 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [ Vector2( 0, 0 ), Vector2( 0, -28 ) ]
+"values": [Vector2(0, 0), Vector2(0, -28)]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("Bottom:rect_position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
+tracks/1/path = NodePath("Bottom:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 0.7 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [ Vector2( 0, 188 ), Vector2( 0, 216 ) ]
+"values": [Vector2(0, 188), Vector2(0, 216)]
 }
 
-[node name="FrontLayer" type="CanvasLayer"]
-pause_mode = 2
-layer = 128
-script = ExtResource( 3 )
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gmi0a"]
+_data = {
+&"close_bars": SubResource("96"),
+&"open_bars": SubResource("97")
+}
 
-[node name="Vignette" type="ColorRect" parent="."]
-material = SubResource( 2 )
+[node name="FrontLayer" type="CanvasLayer" unique_id=845330112]
+process_mode = 3
+layer = 128
+script = ExtResource("3")
+
+[node name="Vignette" type="ColorRect" parent="." unique_id=233669694]
+material = SubResource("2")
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-__meta__ = {
-"_edit_lock_": true,
-"_edit_use_anchors_": false
-}
 
-[node name="BlackBars" type="Control" parent="."]
+[node name="BlackBars" type="Control" parent="." unique_id=979112241]
 visible = false
-margin_right = 40.0
-margin_bottom = 40.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Top" type="ColorRect" parent="BlackBars"]
+[node name="Top" type="ColorRect" parent="BlackBars" unique_id=1534098481]
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -20.0
-margin_top = -28.0
-margin_right = 364.0
-color = Color( 0, 0, 0, 1 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+offset_left = -20.0
+offset_top = -28.0
+offset_right = 364.0
+color = Color(0, 0, 0, 1)
 
-[node name="Bottom" type="ColorRect" parent="BlackBars"]
+[node name="Bottom" type="ColorRect" parent="BlackBars" unique_id=1291317401]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -20.0
-margin_top = 176.0
-margin_right = 364.0
-margin_bottom = 204.0
-color = Color( 0, 0, 0, 1 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+offset_left = -20.0
+offset_top = 176.0
+offset_right = 364.0
+offset_bottom = 204.0
+color = Color(0, 0, 0, 1)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="BlackBars"]
-anims/close_bars = SubResource( 96 )
-anims/open_bars = SubResource( 97 )
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BlackBars" unique_id=1637211952]
+libraries/ = SubResource("AnimationLibrary_gmi0a")

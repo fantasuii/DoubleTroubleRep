@@ -4,7 +4,7 @@ extends StaticBody2D
 
 
 func _ready():
-	$Area2D.connect("body_exited", self, 'on_body_exited_break')
+	$Area2D.connect("body_exited", Callable(self, 'on_body_exited_break'))
 	pass
 
 

@@ -1,15 +1,15 @@
 extends Actor
 class_name Hero
 
-onready var animation_playback = $AnimationTree.get("parameters/playback")
-onready var jump_sfx = $JumpSound
+@onready var animation_playback = $AnimationTree.get("parameters/playback")
+@onready var jump_sfx = $JumpSound
 
 var forbidden_animations = ["attack"]
 
 
 func _ready():
-	$Flip/TorchHitBox.connect("body_entered", self, "torch_action")
-	$ShakeCamera.current = active
+	$Flip/TorchHitBox.connect("body_entered", Callable(self, "torch_action"))
+	$ShakeCamera.enabled = active
 
 
 func manage_animations() -> void:
@@ -85,11 +85,6 @@ func _input(event):
 			enter_in_ladder()
 
 
-func setting_active_property(new_value) -> void:
-	active = new_value
-	$ShakeCamera.current = active
-	
-
 func one_way_colliding():
 	for child in $OneWayRays.get_children():
 		if child.is_colliding():
@@ -119,4 +114,3 @@ func up_down() -> float:
 	if active:
 		return sign(Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up"))
 	return 0.0
-

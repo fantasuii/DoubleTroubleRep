@@ -1,6 +1,6 @@
 extends Node
 
-export (Array, NodePath) var activate_nodepaths_list
+@export var activate_nodepaths_list: Array[NodePath] = []
 var activate_nodes = []
 
 var button_list = []
@@ -12,8 +12,8 @@ var was_activated = false
 func _ready():
 	for child in get_children():
 		if child is _Button:
-			child.connect("activated", self, "add_to_counter")
-			child.connect("desactivated", self, "remove_to_counter")
+			child.connect("activated", Callable(self, "add_to_counter"))
+			child.connect("desactivated", Callable(self, "remove_to_counter"))
 			button_list.append(child)
 			
 			
@@ -33,4 +33,3 @@ func add_to_counter():
 
 func remove_to_counter():
 	count -= 1
-	

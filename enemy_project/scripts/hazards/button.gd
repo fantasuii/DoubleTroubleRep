@@ -4,9 +4,9 @@ class_name _Button
 signal activated()
 signal desactivated()
 
-export (Array, NodePath) var activate_nodepaths_list
-export(String, 'Villain', 'Hero', 'Both') var target = 'Villain'
-export(String, 'press_stand', 'press_release') var mode = 'press_stand'
+@export var activate_nodepaths_list: Array[NodePath] = []
+@export var target = 'Villain' # (String, 'Villain', 'Hero', 'Both')
+@export var mode = 'press_stand' # (String, 'press_stand', 'press_release')
 
 var _bodies = []
 var activate_nodes = []
@@ -14,8 +14,8 @@ var was_activated = false
 
 
 func _ready():
-	self.connect("body_entered", self, "on_body_press")
-	self.connect("body_exited", self, "on_body_exited")
+	self.connect("body_entered", Callable(self, "on_body_press"))
+	self.connect("body_exited", Callable(self, "on_body_exited"))
 	
 	for nodepath in activate_nodepaths_list:
 		var node = get_node(nodepath)
@@ -38,7 +38,7 @@ func on_body_exited(body):
 	
 	if (body.is_in_group(target) or (body is Actor and target == 'Both')) and mode == 'press_release':
 		_bodies.erase(body)
-		if target == "Both" and not _bodies.empty():
+		if target == "Both" and not _bodies.is_empty():
 			return
 		desactivate()
 

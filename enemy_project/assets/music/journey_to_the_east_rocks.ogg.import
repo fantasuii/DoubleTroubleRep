@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/journey_to_the_east_rocks.ogg-431e7eaa2b1d352bbcf952201481e7c7.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://qv6qriawd2ch"
+path="res://.godot/imported/journey_to_the_east_rocks.ogg-431e7eaa2b1d352bbcf952201481e7c7.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/journey_to_the_east_rocks.ogg"
-dest_files=[ "res://.import/journey_to_the_east_rocks.ogg-431e7eaa2b1d352bbcf952201481e7c7.oggstr" ]
+dest_files=["res://.godot/imported/journey_to_the_east_rocks.ogg-431e7eaa2b1d352bbcf952201481e7c7.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

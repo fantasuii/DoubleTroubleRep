@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/sound3.wav-6831dea9640dfb22e3396148bdfed4ff.sample"
+type="AudioStreamWAV"
+uid="uid://bw7mf8uxhbxla"
+path="res://.godot/imported/sound3.wav-6831dea9640dfb22e3396148bdfed4ff.sample"
 
 [deps]
 
 source_file="res://assets/sfx/sound3.wav"
-dest_files=[ "res://.import/sound3.wav-6831dea9640dfb22e3396148bdfed4ff.sample" ]
+dest_files=["res://.godot/imported/sound3.wav-6831dea9640dfb22e3396148bdfed4ff.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

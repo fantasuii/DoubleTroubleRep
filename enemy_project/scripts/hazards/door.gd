@@ -1,6 +1,6 @@
 extends Node2D
 
-export(int) var activate_count = 1
+@export var activate_count: int = 1
 var actives : int = 0
 
 

@@ -2,16 +2,16 @@ extends Actor
 class_name Villain
 
 
-onready var animation_playback = $AnimationTree.get("parameters/playback")
-onready var jump_sfx = $JumpSound
-var _tile_map : TileMap
+@onready var animation_playback = $AnimationTree.get("parameters/playback")
+@onready var jump_sfx = $JumpSound
+var _tile_map : TileMapLayer
 var _down_atack = false
 
 var forbidden_animations = ["down_attack", "side_attack"]
 
 
 func _ready():
-	$ShakeCamera.current = active
+	$ShakeCamera.enabled = active
 
 
 func manage_animations():
@@ -67,21 +67,14 @@ func destroy_tiles():
 		get_tile()
 	if is_instance_valid(_tile_map):
 		for child in $BreakPositions.get_children():
-			var tile_pos = _tile_map.world_to_map(child.global_position)
-			if _tile_map.get_cellv(tile_pos) == 5:
-				_tile_map.set_cellv(tile_pos, -1)
-				_tile_map.update_bitmask_area(tile_pos)
+			var tile_pos = _tile_map.local_to_map(_tile_map.to_local(child.global_position))
+			if _tile_map.get_cell_source_id(tile_pos) == 5:
+				_tile_map.erase_cell(tile_pos)
 					
 
 func get_tile():
 	if $BreakTileRay.is_colliding():
 		var collider = $BreakTileRay.get_collider()
-		if collider is TileMap:
+		if collider is TileMapLayer:
 			_tile_map = collider
 			$BreakTileRay.enabled = false
-
-
-func setting_active_property(new_value):
-	active = new_value
-	$ShakeCamera.current = active
-

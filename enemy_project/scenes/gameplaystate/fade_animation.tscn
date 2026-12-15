@@ -1,61 +1,50 @@
-[gd_scene load_steps=3 format=2]
+[gd_scene format=3]
 
-[sub_resource type="Animation" id=392]
+[sub_resource type="Animation" id="392"]
 length = 0.001
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath(".:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [ Color( 0, 0, 0, 1 ) ]
+"values": [Color(0, 0, 0, 1)]
 }
 
-[sub_resource type="Animation" id=393]
+[sub_resource type="Animation" id="393"]
 resource_name = "fade"
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath(".:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
-}
-tracks/1/type = "method"
-tracks/1/path = NodePath("../../CameraAnimation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/keys = {
-"times": PoolRealArray( 1 ),
-"transitions": PoolRealArray( 1 ),
-"values": [ {
-"args": [  ],
-"method": "virtual_start_animation"
-} ]
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
 
-[node name="FadeAnimation" type="CanvasLayer"]
-pause_mode = 2
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bl21q"]
+_data = {
+&"RESET": SubResource("392"),
+&"fade": SubResource("393")
+}
 
-[node name="Fade" type="ColorRect" parent="."]
+[node name="FadeAnimation" type="CanvasLayer" unique_id=1905440362]
+process_mode = 3
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1477413091]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color( 0, 0, 0, 0 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+color = Color(0, 0, 0, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Fade"]
-autoplay = "fade"
-anims/RESET = SubResource( 392 )
-anims/fade = SubResource( 393 )
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fade" unique_id=1817044648]
+libraries/ = SubResource("AnimationLibrary_bl21q")
+autoplay = &"fade"

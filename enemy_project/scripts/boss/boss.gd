@@ -4,18 +4,18 @@ signal death()
 
 enum {STATE_IDLE, STATE_HERO_PORSUIT, STATE_DOWN_ATACK, STATE_VULNERABLE, STATE_END}
 
-export(NodePath) onready var hero = get_node(hero)
-export(NodePath) onready var villain = get_node(villain)
+@export var hero: Hero
+@export var villain: Villain
 
 var actual_state = STATE_IDLE
-export (float) var hero_porsuit_atack_count = 1
-export (float) var vulnerable_atack_count = 1
-export (float) var idle_timer = 5.0
-export (float) var porsuit_atack_timer := 3.0
-export (float) var down_atack_timer := 2.8
-export (float) var vulnerable_timer = 7.0
-export (float, 0, 1) var speed_increase = 0.2 #percent
-export (float, 0, 1) var porsuit_timer_increase = 0.2 #seconds
+@export var hero_porsuit_atack_count: float = 1
+@export var vulnerable_atack_count: float = 1
+@export var idle_timer: float = 5.0
+@export var porsuit_atack_timer := 3.0
+@export var down_atack_timer := 2.8
+@export var vulnerable_timer: float = 7.0
+@export var speed_increase = 0.2 #percent # (float, 0, 1)
+@export var porsuit_timer_increase = 0.2 #seconds # (float, 0, 1)
 
 
 var _children := []
@@ -25,14 +25,14 @@ var _down_count = 0
 var _vulnerable = false
 var ended = false
 
-onready var _default_hero_porsuit_atack_count = hero_porsuit_atack_count
-onready var _default_vulnerable_timer = vulnerable_timer
-onready var _default_idle_timer = idle_timer
-onready var _default_vulnerable_count = vulnerable_atack_count
-onready var _default_down_timer = down_atack_timer
-onready var _default_porsuit_timer = porsuit_atack_timer
-onready var random_list = [hero, hero, hero, villain, villain]
-onready var ran_list_size = random_list.size()
+@onready var _default_hero_porsuit_atack_count = hero_porsuit_atack_count
+@onready var _default_vulnerable_timer = vulnerable_timer
+@onready var _default_idle_timer = idle_timer
+@onready var _default_vulnerable_count = vulnerable_atack_count
+@onready var _default_down_timer = down_atack_timer
+@onready var _default_porsuit_timer = porsuit_atack_timer
+@onready var random_list = [hero, hero, hero, villain, villain]
+@onready var ran_list_size = random_list.size()
 
 
 func _ready():
@@ -133,7 +133,7 @@ func _physics_process(delta):
 			_child.able_damage(true)
 			_child.able_stun(false)
 			_child.wait_time = vulnerable_timer
-			_child.direction_to_target(Vector2 (_child.global_position.x, $Position2D.global_position.y))
+			_child.direction_to_target(Vector2 (_child.global_position.x, $Marker2D.global_position.y))
 			_vulnerable = true
 		
 		STATE_END:

@@ -2,17 +2,15 @@ extends Node
 
 class_name ActorManager
 
-export (NodePath) onready var hero = get_node(hero) as Hero
-export (NodePath) onready var villain = get_node(villain) as Villain
+@export var hero: Hero
+@export var villain: Villain
 
-onready var hero_cam = hero.get_node("ShakeCamera")
-onready var villain_cam = villain.get_node("ShakeCamera")
 
 var _actual_actor : Actor
 
 
 func _ready():
-	GameEvents.connect("animation_ended", self, "start")
+	GameEvents.animation_ended.connect(start)
 
 
 func start():
@@ -21,7 +19,10 @@ func start():
 	villain.active = false
 
 
-func _input(event):
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("reset"):
+		get_tree().reload_current_scene.call_deferred()
+		return
 	if event.is_action_pressed("change_character"):
 		
 		if _actual_actor is Hero:
@@ -43,4 +44,3 @@ func change_to_hero() -> void:
 	_actual_actor = hero
 	villain.active = false
 	hero.active = true
-

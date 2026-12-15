@@ -1,4 +1,4 @@
-extends KinematicBody2D
+extends CharacterBody2D
 class_name Actor
 
 
@@ -7,44 +7,48 @@ enum {STATE_MOVE, STATE_STAND, STATE_AIR, STATE_CLIMBING, STATE_STUNED}
 
 const TILE_SIZE = 16
 
-export(float) var ground_max_velocity := 7.0 * TILE_SIZE
-export(float, 0.01, 2.0) var ground_turn_time := 0.15
-export(float, 0.01, 2.0) var ground_accel_time := 0.2
-export(float, 0.01, 2.0) var ground_fric_time := 0.15
+@export var ground_max_velocity := 7.0 * TILE_SIZE
+@export var ground_turn_time := 0.15 # (float, 0.01, 2.0)
+@export var ground_accel_time := 0.2 # (float, 0.01, 2.0)
+@export var ground_fric_time := 0.15 # (float, 0.01, 2.0)
 
-export(float) var air_max_velocity := 7.5 * TILE_SIZE
-export(float, 0.01, 5.0) var air_turn_time := 0.25
-export(float, 0.01, 5.0) var air_accel_time := 0.55
-export(float, 0.01, 5.0) var air_fric_time := 0.75
+@export var air_max_velocity := 7.5 * TILE_SIZE
+@export var air_turn_time := 0.25 # (float, 0.01, 5.0)
+@export var air_accel_time := 0.55 # (float, 0.01, 5.0)
+@export var air_fric_time := 0.75 # (float, 0.01, 5.0)
 
 
-export (float) var climb_speed = 100
-export (float) var jump_size = 2.2 * TILE_SIZE
-export (float) var min_jump_size = 1.1 * TILE_SIZE
-export (float) var fall_time = 0.65
-onready var gravity = 2 * jump_size / (pow(fall_time, 2)/2) 
-onready var jump_force = sqrt(2 * gravity * jump_size)
+@export var climb_speed: float = 100
+@export var jump_size: float = 2.2 * TILE_SIZE
+@export var min_jump_size: float = 1.1 * TILE_SIZE
+@export var fall_time: float = 0.65
+@onready var gravity = 2 * jump_size / (pow(fall_time, 2)/2)
+@onready var jump_force = sqrt(2 * gravity * jump_size)
 
-export(float, 0.0, 1.0) var buffering_time := 0.20
-export(float, 0.0, 1.0) var coyote_time := 0.20
+@export var buffering_time := 0.20 # (float, 0.0, 1.0)
+@export var coyote_time := 0.20 # (float, 0.0, 1.0)
 var flip_time = 0.1
-export(float, 0.0, 5.0) var stuned_time := 3.0
+@export var stuned_time := 3.0 # (float, 0.0, 5.0)
 var default_stuned = stuned_time
 
-var active = false setget setting_active_property
+var active: bool = false:
+	set(value):
+		active = value
+		$ShakeCamera.enabled = value
+		if value:
+			$ShakeCamera.make_current()
 
-onready var _default_gravity = 2 * jump_size / (pow(fall_time, 2)/2) 
-onready var _gravity_multiplier = jump_size/min_jump_size
-onready var _ground_fric = ground_max_velocity / (ground_fric_time * _engine_fps) #fps
-onready var _ground_accel = ground_max_velocity / (ground_accel_time * _engine_fps) #fps
-onready var _ground_turn_accel = ground_max_velocity / (ground_turn_time * _engine_fps) #fps
-onready var _air_fric = air_max_velocity / (air_fric_time * _engine_fps) #fps
-onready var _air_accel = air_max_velocity / (air_accel_time * _engine_fps) #fps
-onready var _air_turn_accel = air_max_velocity / (air_turn_time * _engine_fps) #fps
+@onready var _default_gravity = 2 * jump_size / (pow(fall_time, 2)/2)
+@onready var _gravity_multiplier = jump_size/min_jump_size
+@onready var _ground_fric = ground_max_velocity / (ground_fric_time * _engine_fps) #fps
+@onready var _ground_accel = ground_max_velocity / (ground_accel_time * _engine_fps) #fps
+@onready var _ground_turn_accel = ground_max_velocity / (ground_turn_time * _engine_fps) #fps
+@onready var _air_fric = air_max_velocity / (air_fric_time * _engine_fps) #fps
+@onready var _air_accel = air_max_velocity / (air_accel_time * _engine_fps) #fps
+@onready var _air_turn_accel = air_max_velocity / (air_turn_time * _engine_fps) #fps
 
-onready var _default_buffering_time = buffering_time
-onready var _default_coyote_time = coyote_time
-var snap = Vector2.ZERO
+@onready var _default_buffering_time = buffering_time
+@onready var _default_coyote_time = coyote_time
 var _inside_wind = false
 var _initial_fall_pos := 2.0
 var _fall_distance := 0.0
@@ -55,7 +59,7 @@ var _velocity := Vector2.ZERO
 var _first_fall : bool = false
 var _jump_pressed : bool = false
 var _was_jumped : bool = false
-var _engine_fps = Engine.iterations_per_second
+var _engine_fps = Engine.physics_ticks_per_second
 
 var _inside_ladder = false
 var _ladder
@@ -86,11 +90,13 @@ func _physics_process(delta):
 			stuned_state(delta)
 	
 	
-	snap = Vector2.ZERO if _was_jumped or not is_on_floor() or _actual_state == STATE_CLIMBING or gravity == 0 else Vector2.DOWN * 8
+	floor_snap_length = 0.0 if _was_jumped or not is_on_floor() or _actual_state == STATE_CLIMBING or gravity == 0 else 8.0
 	
 	_velocity.y += gravity * delta * _g_multiplier
 	
-	_velocity = move_and_slide_with_snap(_velocity, snap,Vector2.UP, true, 4 , deg2rad(45))
+	velocity = _velocity
+	move_and_slide()
+	_velocity = velocity
 
 
 func stand_state(delta):
@@ -169,7 +175,7 @@ func air_state(delta):
 
 func stuned_state(delta):
 	pause_animation()
-	self.modulate = Color.rebeccapurple
+	self.modulate = Color.REBECCA_PURPLE
 	if not _inside_wind:
 		_velocity.x = max(abs(_velocity.x) - _ground_fric, 0.0) * sign(_velocity.x)
 	
@@ -177,7 +183,7 @@ func stuned_state(delta):
 	stuned_time -= delta
 	if stuned_time < 0:
 		stuned_time = default_stuned
-		self.modulate = Color.white
+		self.modulate = Color.WHITE
 		start_animation()
 		_actual_state = STATE_MOVE
 
@@ -188,10 +194,6 @@ func pause_animation():
 
 func start_animation():
 	pass
-
-
-func setting_active_property(new_value):
-	active = new_value
 
 
 func calculate_fall_distance() -> void:
@@ -240,6 +242,3 @@ func manage_animations():
 func flip_nodes():
 	if _direction:
 		$Flip.scale.x = _direction
-
-
-

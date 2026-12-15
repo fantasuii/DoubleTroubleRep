@@ -3,17 +3,26 @@ extends CanvasLayer
 var hero_sprite = preload("res://assets/sprites/hud/icons/icon_hero.png")
 var villain_sprite = preload("res://assets/sprites/hud/icons/icon_villain.png")
 
-export (NodePath) onready var begin = get_node(begin)
-export (NodePath) onready var end = get_node(end)
+@export var begin: Node2D
+@export var end: Node2D
 
-onready var map_distance = end.global_position.x - begin.global_position.x 
-onready var pos_distance = $Ui/End.global_position.x - $Ui/Begin.global_position.x
+var map_distance: float
+@onready var pos_distance = $Ui/End.global_position.x - $Ui/Begin.global_position.x
 
-export (NodePath) onready var hero = get_node(hero)
-export (NodePath) onready var villain = get_node(villain)
+@export var hero: Hero
+@export var villain: Villain
 
 
-func _ready():
+func _ready() -> void:
+	if self == get_tree().current_scene:
+		set_process(false)
+		return
+	if not begin or not end or not hero or not villain or end.global_position.x == begin.global_position.x:
+		push_error("The progress display requires two actors and distinct start and end positions.")
+		breakpoint
+		set_process(false)
+		return
+	map_distance = end.global_position.x - begin.global_position.x
 	$Ui/Icon.visible = false
 	$Ui/Icon.global_position = $Ui/Begin.global_position
 	$Ui/Icon2.global_position = $Ui/Begin.global_position
@@ -37,4 +46,3 @@ func _process(_delta):
 		$Ui/Icon.scale.x = hero._direction
 	if villain._direction:
 		$Ui/Icon2.scale.x = villain._direction
-

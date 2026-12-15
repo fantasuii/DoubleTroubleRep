@@ -1,25 +1,25 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://scripts/hazards/ladder.gd" type="Script" id=1]
+[ext_resource type="Script" path="res://scripts/hazards/ladder.gd" id="1"]
 
-[sub_resource type="RectangleShape2D" id=3]
+[sub_resource type="RectangleShape2D" id="3"]
 resource_local_to_scene = true
-extents = Vector2( 8.367, 47.844 )
+size = Vector2(16.734, 95.688)
 
-[sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 7.669, 0.5 )
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(15.338, 1)
 
-[node name="Ladder" type="Area2D"]
+[node name="Ladder" type="Area2D" unique_id=2080627836]
 collision_layer = 4
-script = ExtResource( 1 )
+script = ExtResource("1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource( 3 )
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1945666272]
+shape = SubResource("3")
 
-[node name="OneWayStatic" type="StaticBody2D" parent="."]
+[node name="OneWayStatic" type="StaticBody2D" parent="." unique_id=600422180]
 collision_layer = 8
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWayStatic"]
-shape = SubResource( 2 )
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWayStatic" unique_id=705492759]
+shape = SubResource("2")
 one_way_collision = true

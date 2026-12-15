@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/walk.wav-571b20f62af35f993646052e4e78fe5e.sample"
+type="AudioStreamWAV"
+uid="uid://bfsy42623uf5v"
+path="res://.godot/imported/walk.wav-571b20f62af35f993646052e4e78fe5e.sample"
 
 [deps]
 
 source_file="res://assets/sfx/player/walk.wav"
-dest_files=[ "res://.import/walk.wav-571b20f62af35f993646052e4e78fe5e.sample" ]
+dest_files=["res://.godot/imported/walk.wav-571b20f62af35f993646052e4e78fe5e.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

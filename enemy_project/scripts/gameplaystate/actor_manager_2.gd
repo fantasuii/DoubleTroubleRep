@@ -2,7 +2,7 @@ extends ActorManager
 
 
 func _ready():
-	GameEvents.connect("actor_stuned", self, "on_stun_trade")
+	GameEvents.connect("actor_stuned", Callable(self, "on_stun_trade"))
 
 
 func on_stun_trade(actor):
@@ -13,5 +13,4 @@ func on_stun_trade(actor):
 		change_to_hero()
 	
 	else:
-		get_tree().reload_current_scene()
-
+		get_tree().reload_current_scene.call_deferred()

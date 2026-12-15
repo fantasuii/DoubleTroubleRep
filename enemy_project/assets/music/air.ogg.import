@@ -1,15 +1,19 @@
 [remap]
 
-importer="ogg_vorbis"
-type="AudioStreamOGGVorbis"
-path="res://.import/air.ogg-d0c2f55687119d5ab7775236c3feaa49.oggstr"
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c7ua2ua3rlai6"
+path="res://.godot/imported/air.ogg-d0c2f55687119d5ab7775236c3feaa49.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/air.ogg"
-dest_files=[ "res://.import/air.ogg-d0c2f55687119d5ab7775236c3feaa49.oggstr" ]
+dest_files=["res://.godot/imported/air.ogg-d0c2f55687119d5ab7775236c3feaa49.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

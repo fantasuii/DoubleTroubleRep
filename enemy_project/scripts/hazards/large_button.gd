@@ -1,15 +1,15 @@
 extends Area2D
 
-export (Array, NodePath) var activate_nodepaths_list
-export (String, 'press_stand', 'press_release')var mode = 'press_stand'
+@export var activate_nodepaths_list: Array[NodePath] = []
+@export var mode = 'press_stand' # (String, 'press_stand', 'press_release')
 var _actors_count = 2
 var _bodies := []
 var _activate_nodes = []
 
 
 func _ready():
-	self.connect("body_entered", self, "on_body_entered")
-	self.connect("body_exited", self, "on_body_exited")
+	self.connect("body_entered", Callable(self, "on_body_entered"))
+	self.connect("body_exited", Callable(self, "on_body_exited"))
 	
 	for nodepath in activate_nodepaths_list:
 		var node = get_node(nodepath)
@@ -40,4 +40,3 @@ func desactivate():
 #	release animation
 	for node in _activate_nodes:
 		node.desactivate()
-

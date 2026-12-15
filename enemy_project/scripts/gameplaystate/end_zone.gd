@@ -1,12 +1,12 @@
 extends Area2D
 
 var actor_count = 0
-export (PackedScene) var next_level
+@export var next_level: PackedScene
 
 
 func _ready():
-	self.connect("body_entered", self, "on_actor_enter")
-	self.connect("body_exited", self, "on_actor_exited")
+	self.connect("body_entered", Callable(self, "on_actor_enter"))
+	self.connect("body_exited", Callable(self, "on_actor_exited"))
 
 
 func on_actor_enter(body):
@@ -15,8 +15,8 @@ func on_actor_enter(body):
 		
 	if actor_count == 2:
 		GameEvents.emit_signal("fadeout")
-		yield(get_tree().create_timer(1.3), "timeout")
-		get_tree().change_scene_to(next_level)
+		await get_tree().create_timer(1.3).timeout
+		get_tree().change_scene_to_packed(next_level)
 
 
 func on_actor_exited(body):

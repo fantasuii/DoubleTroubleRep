@@ -1,27 +1,25 @@
-[gd_resource type="ParticlesMaterial" load_steps=3 format=2]
+[gd_resource type="ParticleProcessMaterial" format=3]
 
-[sub_resource type="Gradient" id=6]
-offsets = PoolRealArray( 0.297778, 0.777778, 1 )
-colors = PoolColorArray( 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0 )
+[sub_resource type="Gradient" id="6"]
+offsets = PackedFloat32Array(0.297778, 0.777778, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture" id=7]
-gradient = SubResource( 6 )
+[sub_resource type="GradientTexture1D" id="7"]
+gradient = SubResource("6")
 
 [resource]
 lifetime_randomness = 0.09
-flag_disable_z = true
-direction = Vector3( 0, -1, 0 )
+particle_flag_disable_z = true
+angle_min = -307.9
+direction = Vector3(0, -1, 0)
 spread = 20.0
-gravity = Vector3( 0, -30, 0 )
-initial_velocity = 6.0
-orbit_velocity = 0.0
-orbit_velocity_random = 0.0
-radial_accel = 2.99
-radial_accel_random = 0.1
-angle = -307.9
-angle_random = 1.0
-scale = 0.35
-scale_random = 0.14
-color_ramp = SubResource( 7 )
-anim_offset = 0.94
-anim_offset_random = 0.06
+initial_velocity_min = 6.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -30, 0)
+radial_accel_min = 2.691
+radial_accel_max = 2.99
+scale_min = 0.301
+scale_max = 0.35
+color_ramp = SubResource("7")
+anim_offset_min = 0.8836
+anim_offset_max = 0.94

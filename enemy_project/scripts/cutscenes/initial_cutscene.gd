@@ -1,6 +1,6 @@
 extends Control
 
-export (PackedScene) onready var first_level
+@export var first_level: PackedScene
 
 
 func _input(event):
@@ -12,8 +12,8 @@ func go_to_first_level():
 	$AnimationPlayer.play("fade")
 
 
-func change_scene():
-	get_tree().change_scene_to(first_level)
+func change_scene_to_file():
+	get_tree().change_scene_to_packed(first_level)
 
 
 func virtual_start():

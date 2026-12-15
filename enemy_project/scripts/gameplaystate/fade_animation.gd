@@ -2,7 +2,7 @@ extends CanvasLayer
 
 
 func _ready():
-	GameEvents.connect("fadeout", self, "playanim")
+	GameEvents.connect("fadeout", Callable(self, "playanim"))
 
 
 func playanim():
